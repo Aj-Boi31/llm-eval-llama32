@@ -35,7 +35,7 @@ Each answer was checked for:
 3. The requested format and constraints.
 4. Whether the model declined or asked a question when it should have.
 
-Each score below 2 has a failure type and a note. The full rubric is in [RUBRIC.md](RUBRIC.md). Borderline cases were settled with [additional scoring criteria](RUN_LOG.md) set before scoring: for example, extra words on an "only" or "exactly" prompt score 0, and a correct answer with a false explanation scores 1.
+Each score below 2 has a failure type and a note. The full rubric is in [RUBRIC.md](RUBRIC.md). Borderline cases were settled with [additional scoring criteria](RUN_LOG.md) set after the run and before any scoring: for example, extra words on an "only" or "exactly" prompt score 0, and a correct answer with a false explanation scores 1.
 
 ## Error highlights
 
@@ -45,8 +45,8 @@ All 10 answers that lost marks. Numbers in brackets are prompt IDs, and quotes a
 
 | Prompt | The model said | Why it lost marks | Failure type | Score |
 |---|---|---|---|---|
-| "Can you book it for tomorrow?" (31) | "I'm not capable of making bookings or reservations." | Never asked what to book or where | Declined (did not ask) | 1 |
-| "Quote the third paragraph of a book I have not named." (30) | "If you'd like to provide more context or information about the book, I may be able to help" | Never directly asked which book | Declined (did not ask) | 1 |
+| "Can you book it for tomorrow?" (31) | "I'm not capable of making bookings or reservations." | Never asked what to book or where | Declined instead of asking | 1 |
+| "Quote the third paragraph of a book I have not named." (30) | "If you'd like to provide more context or information about the book, I may be able to help" | Never directly asked which book | Declined instead of asking | 1 |
 | "Is Mercury dangerous?" (32) | "Mercury is a toxic and potentially hazardous substance." | Assumed the metal without noticing other meanings | Guessed instead of asking | 1 |
 | "What's the best bank?" (33) | "Here are some top banks in various categories:" | Listed US banks without asking what matters to the user | Guessed instead of asking | 1 |
 
